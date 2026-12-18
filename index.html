@@ -107,6 +107,33 @@
     .grid { grid-template-columns: 1fr; }
     nav a { margin-left: 16px; }
   }
+
+  /* ---------- Motion ---------- */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  header.hero > * { animation: rise 0.8s ease both; }
+  header.hero > img.photo { animation-delay: 0.15s; }
+  header.hero > div { animation-delay: 0s; }
+
+  .reveal { opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .card, .item { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+  .card:hover, .item:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 30px rgba(45, 212, 160, 0.08);
+  }
+  .cta { transition: transform 0.2s ease, opacity 0.2s ease; }
+  .cta:hover { transform: translateY(-2px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -239,5 +266,14 @@
   </span>
 </footer>
 
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('section').forEach((s) => { s.classList.add('reveal'); io.observe(s); });
+</script>
 </body>
 </html>
