@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nehaa M S | Editing & Research Summaries</title>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --card: #121a24;
+    --line: #1f2b39;
+    --ink: #e8eef5;
+    --muted: #8b9bb0;
+    --accent: #2dd4a0;
+    --accent-soft: rgba(45, 212, 160, 0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+  }
+  .logo { font-weight: 700; letter-spacing: -0.2px; }
+  nav a { text-decoration: none; font-size: 14px; margin-left: 24px; color: var(--muted); }
+  nav a:hover { color: var(--accent); }
+
+  header.hero {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px;
+    align-items: center; padding: 72px 0 56px;
+  }
+  .tag {
+    display: inline-block; background: var(--accent-soft); color: var(--accent);
+    font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  h1 { font-size: 46px; line-height: 1.1; letter-spacing: -1px; margin-bottom: 16px; }
+  .lead { font-size: 18px; color: var(--muted); max-width: 520px; }
+  .cta {
+    display: inline-block; margin-top: 28px; background: var(--accent); color: #04110c;
+    padding: 14px 26px; border-radius: 10px; text-decoration: none; font-weight: 700;
+  }
+  .cta:hover { opacity: 0.85; }
+  .photo {
+    width: 100%; max-width: 380px; justify-self: end;
+    border-radius: 20px; aspect-ratio: 4 / 5; object-fit: cover;
+    border: 1px solid var(--line);
+  }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .sub { color: var(--muted); margin-bottom: 32px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 28px;
+  }
+  .card h3 { font-size: 17px; margin-bottom: 10px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .icon {
+    width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft);
+    color: var(--accent); display: flex; align-items: center; justify-content: center;
+    font-weight: 700; margin-bottom: 18px;
+  }
+
+  .timeline, .certs { display: grid; gap: 16px; }
+  .item {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px 28px; display: flex; justify-content: space-between; gap: 24px;
+    flex-wrap: wrap;
+  }
+  .item h3 { font-size: 17px; }
+  .item .org { color: var(--muted); font-size: 15px; }
+  .date {
+    font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft);
+    padding: 6px 12px; border-radius: 8px; white-space: nowrap; align-self: flex-start;
+  }
+  .cert-issuer { color: var(--accent); font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .cert-title { font-size: 17px; font-weight: 600; }
+  .cert-meta { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skills span {
+    background: var(--card); border: 1px solid var(--line); padding: 8px 16px;
+    border-radius: 999px; font-size: 14px; color: var(--muted);
+  }
+
+  footer {
+    padding: 40px 0; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    font-size: 14px; color: var(--muted);
+  }
+  footer a { color: var(--ink); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 760px) {
+    header.hero { grid-template-columns: 1fr; padding: 48px 0; }
+    .photo { justify-self: start; max-width: 320px; }
+    h1 { font-size: 36px; }
+    .grid { grid-template-columns: 1fr; }
+    nav a { margin-left: 16px; }
+  }
+
+  /* ---------- Motion ---------- */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  header.hero > * { animation: rise 0.8s ease both; }
+  header.hero > img.photo { animation-delay: 0.15s; }
+  header.hero > div { animation-delay: 0s; }
+
+  .reveal { opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .card, .item { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+  .card:hover, .item:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 30px rgba(45, 212, 160, 0.08);
+  }
+  .cta { transition: transform 0.2s ease, opacity 0.2s ease; }
+  .cta:hover { transform: translateY(-2px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="wrap">
+  <div class="logo">Nehaa M S</div>
+  <div>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#credentials">Credentials</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header class="hero">
+    <div>
+      <span class="tag">Available for freelance work</span>
+      <h1>Editing & research summaries, delivered clearly.</h1>
+      <p class="lead">I'm a BCom LLB (Hons) student at Jindal Global Law School. I turn dense writing into clear, accurate, well-structured work for students, writers and professionals.</p>
+      <a class="cta" href="contact.html">Start a project</a>
+    </div>
+    <img class="photo" src="photo.png" alt="Nehaa M S">
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p class="sub">A careful, detail-focused approach to every piece of writing.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">01</div>
+        <h3>Precise</h3>
+        <p>I check sources, citations, consistency and structure, not just spelling.</p>
+      </div>
+      <div class="card">
+        <div class="icon">02</div>
+        <h3>Reliable</h3>
+        <p>Clear timelines, honest scope and on-time delivery every time.</p>
+      </div>
+      <div class="card">
+        <div class="icon">03</div>
+        <h3>Discreet</h3>
+        <p>Your work and your documents stay private and are never shared.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2>Services</h2>
+    <p class="sub">Clear, defined work with fixed or hourly pricing.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">P</div>
+        <h3>Proofreading & editing</h3>
+        <p>Essays, articles, papers and reports, checked for grammar, clarity, flow and citation style.</p>
+      </div>
+      <div class="card">
+        <div class="icon">S</div>
+        <h3>Research summaries</h3>
+        <p>Readings and reports condensed into plain, accurate language with key points highlighted.</p>
+      </div>
+      <div class="card">
+        <div class="icon">W</div>
+        <h3>Writing & explainers</h3>
+        <p>Blog posts and explainers on law, politics and society, written for a general audience.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="credentials">
+    <h2>Credentials</h2>
+    <p class="sub">Education, certifications and skills.</p>
+
+    <div class="timeline">
+      <div class="item">
+        <div>
+          <h3>BCom LLB (Hons)</h3>
+          <div class="org">Jindal Global Law School (O.P. Jindal Global University)</div>
+        </div>
+        <span class="date">Aug 2026 – May 2031</span>
+      </div>
+      <div class="item">
+        <div>
+          <h3>Schooling</h3>
+          <div class="org">Srinivasa Public School</div>
+        </div>
+        <span class="date">Jun 2024 – Apr 2026</span>
+      </div>
+    </div>
+
+    <h3 style="font-size:17px; margin:40px 0 14px;">Certifications</h3>
+    <div class="certs">
+      <div class="item">
+        <div>
+          <div class="cert-issuer">Hogan Lovells Cadwalader</div>
+          <div class="cert-title">Commercial Law Job Simulation</div>
+          <div class="cert-meta">Skills: Client communication, commercial awareness and more</div>
+        </div>
+        <span class="date">Oct 2026</span>
+      </div>
+      <div class="item">
+        <div>
+          <div class="cert-issuer">Morrison Foerster</div>
+          <div class="cert-title">M&A Job Simulation</div>
+          <div class="cert-meta">Skills: Risk management, deal closure and more</div>
+        </div>
+        <span class="date">Aug 2026</span>
+      </div>
+    </div>
+
+    <h3 style="font-size:17px; margin:40px 0 14px;">Core skills</h3>
+    <div class="skills">
+      <span>Client communication</span>
+      <span>Commercial awareness</span>
+      <span>Risk assessment</span>
+      <span>Proofreading</span>
+      <span>Academic writing</span>
+      <span>Summarising</span>
+      <span>Citation formatting</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Nehaa M S</span>
+  <span>
+    <a href="https://www.linkedin.com/in/nehaa-mohan" target="_blank" rel="noopener">LinkedIn</a>
+  </span>
+</footer>
+
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('section').forEach((s) => { s.classList.add('reveal'); io.observe(s); });
+</script>
+</body>
+</html>
